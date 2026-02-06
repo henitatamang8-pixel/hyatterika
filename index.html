@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kripa, Will You Be My Valentine?</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; font-family:'Poppins',sans-serif; }
+body { min-height:100vh; display:flex; flex-direction:column; align-items:center; background:linear-gradient(135deg,#ff9a9e,#fad0c4); padding:20px; overflow-x:hidden; }
+.photos-container { display:grid; grid-template-columns:repeat(auto-fit,minmax(80px,1fr)); gap:10px; max-width:700px; margin-bottom:20px; width:100%; }
+.photo { border-radius:16px; overflow:hidden; box-shadow:0 6px 16px rgba(0,0,0,0.25); transition: transform 0.3s; }
+.photo img { width:100%; height:100%; object-fit:cover; }
+.photo:hover { transform:scale(1.05) rotate(-1deg); }
+.card { background: rgba(255,255,255,0.95); border-radius:28px; max-width:420px; width:90%; padding:30px 22px; box-shadow:0 25px 50px rgba(0,0,0,0.18); text-align:center; position:relative; }
+.card h1 { font-size:2rem; color:#b8325f; margin-bottom:18px; }
+.buttons { display:flex; justify-content:center; gap:16px; flex-wrap:wrap; margin-top:12px; }
+button { border:none; border-radius:999px; padding:16px 28px; font-size:1.1rem; cursor:pointer; transition:all 0.2s ease; }
+button:active { transform:scale(0.95); }
+.yes { background: linear-gradient(135deg,#ff4d6d,#ff8fab); color:#fff; box-shadow:0 8px 20px rgba(255,77,109,0.45); animation:pulse 2s infinite; }
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,77,109,0.6);}70%{box-shadow:0 0 0 18px rgba(255,77,109,0);}100%{box-shadow:0 0 0 0 rgba(255,77,109,0);}}
+.no { background:#ffe5ec; color:#a8325a; box-shadow:0 6px 18px rgba(168,50,90,0.25); position:relative; }
+textarea { width:100%; min-height:140px; border-radius:16px; border:1px solid #f2a1b3; padding:14px; font-size:1rem; margin-top:16px; resize:vertical; background:#fff0f5; box-shadow: inset 0 4px 8px rgba(255,192,203,0.25); color:#5a1a2f; font-family:'Poppins',sans-serif; }
+.hidden { display:none; }
+.heart,.petal { position:absolute; font-size:1.8rem; opacity:0.85; pointer-events:none; }
+</style>
+</head>
+<body>
+
+<!-- Photos -->
+<div class="photos-container">
+  <div class="photo"><img src="photo1.jpeg" alt="Us"></div>
+  <div class="photo"><img src="photo2.jpeg" alt="Us"></div>
+  <div class="photo"><img src="photo3.jpeg" alt="Us"></div>
+  <div class="photo"><img src="photo4.jpeg" alt="Us"></div>
+  <div class="photo"><img src="photo5.jpeg" alt="Us"></div>
+  <div class="photo"><img src="photo6.jpeg" alt="Us"></div>
+  <div class="photo"><img src="photo7.jpeg" alt="Us"></div>
+</div>
+
+<!-- Main card -->
+<div class="card" id="mainContent">
+  <h1>Kripa, will you be my Valentine? 💖</h1>
+  <div class="buttons">
+    <button class="yes" id="yesBtn">Yes 💘</button>
+    <button class="no" id="noBtn">No 🙈</button>
+  </div>
+</div>
+
+<!-- Yes card -->
+<div class="card hidden" id="yesContent">
+  <h1>Yay! 💖</h1>
+  <textarea>
+Kripa,
+
+I don’t know how you do it, but you make everything feel lighter and happier.
+Every moment with you — the laughs, the silence, even the silly parts —
+they all mean so much to me.
+
+This is my little way of asking you something big.
+Thank you for being you, and thank you for choosing me.
+
+Happy Valentine’s Day, my love 💕
+  </textarea>
+</div>
+
+<!-- Audio -->
+<audio id="yaySound">
+  <source src="https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg" type="audio/ogg">
+</audio>
+<audio id="bgMusic" loop>
+  <source src="https://actions.google.com/sounds/v1/ambiences/romantic_piano.ogg" type="audio/ogg">
+</audio>
+
+<script>
+const yesBtn=document.getElementById('yesBtn');
+const noBtn=document.getElementById('noBtn');
+const mainContent=document.getElementById('mainContent');
+const yesContent=document.getElementById('yesContent');
+const yaySound=document.getElementById('yaySound');
+const bgMusic=document.getElementById('bgMusic');
+
+const noMessages=[
+  "Kripa, are you suuuure? 🥺",
+  "Think again, pretty please 💭",
+  "My heart is crying 😭",
+  "Okay but I really really like you 😍",
+  "This No button feels illegal 😇",
+  "Last chance before I steal your heart 💘"
+];
+
+let noCount=0;
+
+// No button always visible and loops
+noBtn.addEventListener('click',()=>{
+  noCount++;
+  noBtn.textContent=noMessages[noCount % noMessages.length];
+  // playful movement
+  noBtn.style.transform=`scale(${Math.max(0.6,1-noCount*0.05)}) translate(${Math.random()*120-60}px,${Math.random()*120-60}px)`;
+});
+
+// Yes button
+yesBtn.addEventListener('click',()=>{
+  mainContent.classList.add('hidden');
+  yesContent.classList.remove('hidden');
+  yaySound.play();
+  bgMusic.volume=0.6;
+  bgMusic.play();
+  if(navigator.vibrate) navigator.vibrate([200,120,200]);
+
+  // Hearts and petals
+  for(let i=0;i<18;i++){
+    const petal=document.createElement('div');
+    petal.className='petal';
+    petal.textContent='🌹';
+    petal.style.left=Math.random()*100+'%';
+    petal.style.bottom='-10px';
+    document.body.appendChild(petal);
+    setTimeout(()=>petal.remove(),3600);
+  }
+  for(let i=0;i<10;i++){
+    const heart=document.createElement('div');
+    heart.className='heart';
+    heart.textContent='💖 Kripa';
+    heart.style.left=Math.random()*100+'%';
+    heart.style.bottom='-10px';
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),3200);
+  }
+
+  setTimeout(()=>alert('Now you are officially my Valentine 💕'),600);
+});
+</script>
+</body>
+</html>
